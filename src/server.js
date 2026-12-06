@@ -1,3 +1,4 @@
+import "dotenv/config";
 import { timingSafeEqual } from "node:crypto";
 import express from "express";
 import { scrapeUrl } from "./scraper.js";

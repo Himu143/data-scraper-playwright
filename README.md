@@ -9,23 +9,53 @@ Requires Node.js 18 or newer.
 ```sh
 npm install
 npx playwright install chromium
+cp .env.example .env
 ```
+
+Edit `.env` and set your target website in `TARGET_URL`. Keep `.env` private:
+it is excluded from Git and Docker images. `.env.example` is only a template.
 
 ## Run
 
 ```sh
-npm run scrape -- https://example.com
+npm run scrape
 ```
 
-The script waits for network activity to settle, then saves the page title,
-visible page text, headings, and up to 100 links as formatted JSON in
-`scraped-data.json` in the project root. To choose another output file:
+The script uses `TARGET_URL` from `.env` and saves the page title, visible page
+text, headings, and up to 100 links as formatted JSON in `scraped-data.json`.
+Set `OUTPUT_PATH` in `.env` to choose another output file. Command-line values
+override the `.env` values:
 
 ```sh
 npm run scrape -- https://example.com ./data/example.json
 ```
 
 Edit `src/scrape.js` to select the fields you need from a site's rendered page.
+
+To run the HTTP API locally, set `SCRAPER_API_KEY` and
+`SCRAPER_ALLOWED_HOSTS` in `.env`, then run:
+
+```sh
+npm run serve
+```
+
+Keep this terminal open while the API is running. It listens at
+`http://localhost:3000` by default. From another terminal, test it with:
+
+```sh
+curl -X POST http://localhost:3000/scrape \
+  -H "Authorization: Bearer YOUR_SCRAPER_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"url":"https://dev.vitalss.org"}'
+```
+
+Replace `YOUR_SCRAPER_API_KEY` with the value from `.env`. The API returns the
+scraped JSON. It requires the request URL in its JSON body, and
+`SCRAPER_ALLOWED_HOSTS` limits which hostnames it accepts. Press `Ctrl+C` in
+the server terminal to stop it.
+
+`localhost` is only reachable from your own computer. n8n Cloud cannot call
+this local address; deploy the API and use its public HTTPS URL instead.
 
 ## Deploy for n8n Cloud with Docker
 
@@ -40,7 +70,8 @@ For example, to deploy on Render:
 3. Select **Docker** as the runtime and deploy.
 4. In the service's environment settings, add the variables below and redeploy.
 
-Do not commit the API key:
+For deployment, set these values in the hosting service's environment settings.
+Do not upload your local `.env` or commit the API key:
 
 - `SCRAPER_API_KEY`: a long, random secret shared with n8n.
 - `SCRAPER_ALLOWED_HOSTS`: comma-separated exact hostnames the API may scrape,
