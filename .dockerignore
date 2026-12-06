@@ -1,0 +1,4 @@
+node_modules
+.git
+scraped-data.json
+npm-debug.log
