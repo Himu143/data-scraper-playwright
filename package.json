@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "scrape": "node src/scrape.js",
-    "serve": "node src/server.js"
+    "serve": "node src/server.js",
+    "test": "node --test"
   },
   "dependencies": {
     "dotenv": "^18.0.10",

@@ -1,7 +1,7 @@
 import "dotenv/config";
 import { timingSafeEqual } from "node:crypto";
 import express from "express";
-import { scrapeUrl } from "./scraper.js";
+import { scrapeSite } from "./scraper.js";
 
 const apiKey = process.env.SCRAPER_API_KEY;
 const allowedHosts = new Set(
@@ -18,6 +18,10 @@ if (allowedHosts.size === 0) {
   throw new Error(
     "Set SCRAPER_ALLOWED_HOSTS to one or more allowed hostnames.",
   );
+}
+const maxPages = Number(process.env.MAX_PAGES ?? 25);
+if (!Number.isInteger(maxPages) || maxPages < 1 || maxPages > 100) {
+  throw new Error("MAX_PAGES must be an integer between 1 and 100.");
 }
 
 const app = express();
@@ -75,7 +79,7 @@ app.post("/scrape", async (req, res) => {
   }
 
   try {
-    const result = await scrapeUrl(url.href);
+    const result = await scrapeSite(url.href, maxPages);
     return res.json(result);
   } catch (error) {
     console.error("Scrape failed:", error);

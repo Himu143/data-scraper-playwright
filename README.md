@@ -12,8 +12,10 @@ npx playwright install chromium
 cp .env.example .env
 ```
 
-Edit `.env` and set your target website in `TARGET_URL`. Keep `.env` private:
-it is excluded from Git and Docker images. `.env.example` is only a template.
+Edit `.env` and set your target website in `TARGET_URL`, and set the page cap
+in `MAX_PAGES` (default 25, maximum 100). The scraper follows same-origin
+internal links only. Keep `.env` private: it is excluded from Git and Docker
+images. `.env.example` is only a template.
 
 ## Run
 
@@ -21,10 +23,11 @@ it is excluded from Git and Docker images. `.env.example` is only a template.
 npm run scrape
 ```
 
-The script uses `TARGET_URL` from `.env` and saves the page title, visible page
-text, headings, and up to 100 links as formatted JSON in `scraped-data.json`.
-Set `OUTPUT_PATH` in `.env` to choose another output file. Command-line values
-override the `.env` values:
+The script starts at `TARGET_URL`, follows internal links up to `MAX_PAGES`,
+and saves each page's title, visible text, headings, and up to 100 links as
+formatted JSON. It waits for the page's DOM to load rather than waiting for all
+network requests to stop. Set `OUTPUT_PATH` in `.env` to choose the output
+file. Command-line values override the `.env` URL and output path:
 
 ```sh
 npm run scrape -- https://example.com ./data/example.json
@@ -49,10 +52,11 @@ curl -X POST http://localhost:3000/scrape \
   -d '{"url":"https://dev.vitalss.org"}'
 ```
 
-Replace `YOUR_SCRAPER_API_KEY` with the value from `.env`. The API returns the
-scraped JSON. It requires the request URL in its JSON body, and
-`SCRAPER_ALLOWED_HOSTS` limits which hostnames it accepts. Press `Ctrl+C` in
-the server terminal to stop it.
+Replace `YOUR_SCRAPER_API_KEY` with the value from `.env`. The API returns an
+object with `pagesScraped` and a `pages` array. It requires the starting URL in
+its JSON body, follows same-origin links up to `MAX_PAGES`, and
+`SCRAPER_ALLOWED_HOSTS` limits the allowed starting hostnames. Press `Ctrl+C`
+in the server terminal to stop it.
 
 `localhost` is only reachable from your own computer. n8n Cloud cannot call
 this local address; deploy the API and use its public HTTPS URL instead.
@@ -76,11 +80,13 @@ Do not upload your local `.env` or commit the API key:
 - `SCRAPER_API_KEY`: a long, random secret shared with n8n.
 - `SCRAPER_ALLOWED_HOSTS`: comma-separated exact hostnames the API may scrape,
   for example `dev.vitalss.org`.
+- `MAX_PAGES`: maximum same-origin pages per request; defaults to `25` and is
+  capped at `100`.
 - `PORT`: supplied by the hosting service; defaults to `3000`.
 
 After deployment, the host gives you a base HTTPS URL. The API endpoint is that
 URL followed by `/scrape`. It expects a JSON body like
-`{"url":"https://dev.vitalss.org"}` and responds with the scraped JSON.
+`{"url":"https://dev.vitalss.org"}` and responds with the scraped pages.
 
 In n8n, use an **HTTP Request** node with method `POST`, the deployed
 `https://<your-host>/scrape` URL, and that JSON body. Configure Header Auth
