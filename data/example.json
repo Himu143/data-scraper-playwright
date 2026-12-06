@@ -1,0 +1,49 @@
+{
+  "url": "https://dev.vitalss.org/",
+  "status": 200,
+  "title": "VitalSS | Health Research & Digital Health Solutions",
+  "bodyText": "Log In\nA trusted virtual community to support men living with and beyond testicular community\n\nProviding testicular cancer survivors with evidence-based resources, personalized support, and community to improve well-being and quality-of-life throughout survivorship\n\nGet Started\n30+\n\nLifetime risk of developing testicular cancer in the average age\n\n99%\n\n5-year cancer survival\n\n300K+\n\nEstimated survivors in the U.S. (as of early 2022)\n\nAbout Us\n\nVITALSS is a web and mobile platform supporting testicular cancer survivors. Built with insights from clinical experts, research scientists, and real patients, VITALSS combines survivorship guidance, self-management strategies, evidence-based tools, testimonials, and peer support, into one virtual community that helps users navigate long-term survivorship.\n\nTo empower survivors with the tools, support, and confidence they need to live their best lives after testicular cancer.\n\nResources\nWhat Self-Healing Means for you\n\nStay informed with trusted articles, survivor stories, and expert-approved guidance.\n\nArticle\nProstate Cancer\n\nProstate cancer starts in the prostate gland and often grows slowly, but some types can spread quickly, making early diagnosis important for effective treatment and better survival.\n\nView Resource\nArticle\nAlzheimer's disease: Symptoms and causes\n\nAlzheimer’s disease is the most common cause of dementia, gradually damaging brain cells and leading to memory loss, thinking difficulties, and reduced ability to manage everyday life.\n\nView Resource\nArticle\nAlzheimer’s Disease: Help for Caregivers (WHO)\n\nDementia is a progressive brain disorder that affects memory, thinking, behavior, and daily functioning, and while it has no cure, early diagnosis and supportive care can greatly improve quality of life.\n\nView Resource\nMeet the Team\nMeet the Team Behind VitalSS\nResearch team\nSystem team\nDeveloped in Partnership with ...\nDisclaimer\n\nThe VitalSS digital survivorship companion has been developed by a collaborative team of oncology specialists, mental health professionals, researchers, and digital health designers committed to improving the long-term wellbeing of testicular cancer survivors. VitalSS is informed by clinical expertise, survivorship frameworks, and real patient experiences to support young adults navigating life after treatment. The information provided on the VitalSS platform is intended for educational and supportive purposes only. It is not a substitute for professional medical care, diagnosis, or treatment, and medical services are not being offered through this platform. This website and mobile application aim to deliver credible, accessible, and personalized guidance before, during, and after the survivorship phase for individuals affected by testicular cancer. VitalSS offers summary texts, expert-reviewed articles, audio and video content, interactive tools, and links to external resources to support users in understanding their health and wellbeing. VitalSS is not responsible for the content provided by external websites or third-party resources linked within the platform.\nIf you are interested in learning more about our program or providing feedback, please contact us at support@vitalss.com.\n\nIf you have, or suspect you have, a medical condition, health concern, or symptom, you should contact your healthcare provider or physician immediately.\n\nContact Information :\nsupport@vitalss.com\n\n© 2026 VITALSS. All rights reserved.",
+  "headings": [
+    "A trusted virtual community to support men living with and beyond testicular community",
+    "What Self-Healing Means for you",
+    "Prostate Cancer",
+    "Alzheimer's disease: Symptoms and causes",
+    "Alzheimer’s Disease: Help for Caregivers (WHO)",
+    "Meet the Team Behind VitalSS",
+    "Developed in Partnership with ..."
+  ],
+  "links": [
+    {
+      "text": "",
+      "href": "https://dev.vitalss.org/"
+    },
+    {
+      "text": "Log In",
+      "href": "https://dev.vitalss.org/auth/sign-in"
+    },
+    {
+      "text": "",
+      "href": "https://dev.vitalss.org/"
+    },
+    {
+      "text": "Log In",
+      "href": "https://dev.vitalss.org/auth/sign-in"
+    },
+    {
+      "text": "View Resource",
+      "href": "https://dev.vitalss.org/resources/prostate-cancer"
+    },
+    {
+      "text": "View Resource",
+      "href": "https://dev.vitalss.org/resources/alzheimers-disease-symptoms-and-causes"
+    },
+    {
+      "text": "View Resource",
+      "href": "https://dev.vitalss.org/resources/alzheimer-s-disease-help-for-caregivers-who"
+    },
+    {
+      "text": "support@vitalss.com",
+      "href": "mailto:support@vitalss.com"
+    }
+  ]
+}
